@@ -19,6 +19,6 @@ For companies whose employees build apps with AI agents. Written for the IT and 
 
 **Know the limits.** The gate matches words, not meaning. Treat it as an advisory check that shows what you decided, not as enforcement. It can miss a rewording and it can flag a harmless action. Keep a person in charge of the final call.
 
-**When you need more.** This pack is the free starting point. If you need records that other people can check and trust, with the person identified, a qualified timestamp, sealed export or a partner to run it for you, those are the paid parts of IRP. Ask us.
+**When you need more.** This pack is the free starting point. If you need records that other people can check and trust, with the person identified, a qualified timestamp and a sealed export, see [the paid parts of IRP](https://irp-compliance.xyz/?utm_source=github&utm_medium=pack-readme&utm_campaign=agent-app-baseline#pricing). If you would like a partner to run it for you, see [our partners](https://irp-compliance.xyz/partners.html?utm_source=github&utm_medium=pack-readme&utm_campaign=agent-app-baseline). Or start free with a [60-second check of your website](https://irp-compliance.xyz/scan.html?utm_source=github&utm_medium=pack-readme&utm_campaign=agent-app-baseline).
 
 **Make it yours.** Replace the generic parts (for example the 90 days, the approved list, the spending cap) with your own numbers. A decision you changed on purpose is worth more than one you kept by default.

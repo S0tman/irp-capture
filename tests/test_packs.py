@@ -124,3 +124,47 @@ def test_the_readme_lists_every_mcp_tool_with_its_use_and_a_setup_snippet():
     assert "Decision Proof" in section  # how to share one for others to check
     assert "paid" in section.lower()  # the honest pointer to the shared, remote and sealed parts
     assert not re.search("[–—]", section)
+
+
+# Links to IRP Compliance, tagged so the funnel can see where visitors came from
+IRPC = "https://irp-compliance.xyz"
+UTM_OK = re.compile(r"^[a-z0-9_.-]{1,40}$")  # the funnel beacon drops any other value
+
+
+def _utm(campaign):
+    return f"utm_source=github&utm_medium=pack-readme&utm_campaign={campaign}"
+
+
+@pytest.mark.parametrize("name", sorted(EXPECTED))
+def test_each_pack_readme_links_to_irp_compliance_with_tags(name):
+    readme = (PACKS / name / "README.md").read_text(encoding="utf-8")
+    assert f"{IRPC}/?{_utm(name)}#pricing" in readme
+    assert f"{IRPC}/partners.html?{_utm(name)}" in readme
+    assert f"{IRPC}/scan.html?{_utm(name)}" in readme
+    assert "Ask us." not in readme  # replaced by real links
+    assert "mailto:" not in readme and "@" not in readme
+
+
+def test_the_packs_index_links_to_irp_compliance():
+    index = (PACKS / "README.md").read_text(encoding="utf-8")
+    assert f"{IRPC}/?{_utm('packs-index')}#pricing" in index
+    assert f"{IRPC}/scan.html?{_utm('packs-index')}" in index
+
+
+def test_the_readme_mcp_section_links_to_the_paid_parts():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    section = readme[readme.index("### MCP tools") + 5:]
+    m = re.search(r"\n#{2,3} ", section)
+    section = section[: m.start()] if m else section
+    assert f"{IRPC}/?{_utm('mcp-tools')}#pricing" in section
+
+
+def test_every_utm_value_passes_the_funnel_filter():
+    texts = [(ROOT / "README.md").read_text(encoding="utf-8"), (PACKS / "README.md").read_text(encoding="utf-8")]
+    texts += [(PACKS / n / "README.md").read_text(encoding="utf-8") for n in EXPECTED]
+    seen = 0
+    for t in texts:
+        for key, val in re.findall(r"(utm_(?:source|medium|campaign))=([^&#)\s]+)", t):
+            assert UTM_OK.match(val), (key, val)
+            seen += 1
+    assert seen >= 10

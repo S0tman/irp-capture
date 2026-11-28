@@ -810,7 +810,7 @@ exit 20 → block, log, escalate
 
 `irp_gate` returns the same answer as `irp gate`. It is advisory: it matches words, not meaning, so a warn or block means look, and a person stays in charge. Load a starter set of decisions from [`packs/`](packs/) to try it on real rules.
 
-**See where your decisions come from.** `irp export graph` writes a page you open in your browser, with lenses for what a decision rests on (`--view foundations`), why it exists (`--view lineage --seed IRP-ID`) and what depends on it (`--view impact --seed IRP-ID`). To let someone else check one decision, a Decision Proof lets them verify it in their own browser. A shared ledger, a remote view and sealed evidence for a team are the paid parts of IRP.
+**See where your decisions come from.** `irp export graph` writes a page you open in your browser, with lenses for what a decision rests on (`--view foundations`), why it exists (`--view lineage --seed IRP-ID`) and what depends on it (`--view impact --seed IRP-ID`). To let someone else check one decision, a Decision Proof lets them verify it in their own browser. A shared ledger, a remote view and sealed evidence for a team are [the paid parts of IRP](https://irp-compliance.xyz/?utm_source=github&utm_medium=pack-readme&utm_campaign=mcp-tools#pricing).
 
 ### irp mod: living decisions
 
