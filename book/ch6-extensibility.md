@@ -429,12 +429,13 @@ IRP exposes an MCP server that any MCP-compatible client can use. This includes:
 - Custom Python agents and frameworks
 - Reasoning systems like Understanding Graph
 
-**The MCP server exposes four tools:**
+**The MCP server exposes five tools:**
 
 - `irp_capture` — Record a decision (what, why, confidence, tags)
 - `irp_why` — Look up a specific decision or the latest
 - `irp_inherit` — Return all active decisions (project context)
 - `irp_check` — Check a proposal for conflicts with active decisions
+- `irp_gate` — Ask the runtime gate before acting: clear, warn or block (advisory: it matches words, not meaning)
 
 **Installation and usage:**
 

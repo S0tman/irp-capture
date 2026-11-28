@@ -10,8 +10,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from store import read_ledger
-from resolver import resolve
+from irp.core.store import read_ledger
+from irp.core.resolver import resolve
 
 
 def run_gate(project_root: Path, irp_dir: Path, args) -> dict:

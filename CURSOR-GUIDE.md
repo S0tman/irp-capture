@@ -6,8 +6,10 @@ IRP works with Cursor in two ways: as an **MCP server** (recommended — full to
 
 ## Option A — MCP Server (recommended)
 
-The MCP server exposes IRP as four tools Cursor's agent can call directly:
-`irp_capture`, `irp_why`, `irp_inherit`, `irp_check`.
+The MCP server exposes IRP as five tools Cursor's agent can call directly:
+`irp_capture`, `irp_why`, `irp_inherit`, `irp_check`, `irp_gate`.
+
+`irp_gate` is the one to call before an action. It returns clear, warn or block with the decision that matched. It is advisory: it matches words, not meaning, so a warn or block means look, and a person stays in charge.
 
 ### 1. Install
 
@@ -72,6 +74,7 @@ The agent calls the corresponding IRP tool. The ledger is written to `.irp/ledge
 | `irp_why` | Show recent decisions, or look up a specific one by ID |
 | `irp_inherit` | Return the current project context (active decisions summary) |
 | `irp_check` | Check a proposal against active decisions for conflicts |
+| `irp_gate` | Ask the gate before acting: clear, warn or block, with the decision that matched (advisory) |
 
 ---
 
