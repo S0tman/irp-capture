@@ -120,4 +120,7 @@ def test_the_readme_lists_every_mcp_tool_with_its_use_and_a_setup_snippet():
     assert "advisory" in section.lower()
     assert "packs/" in section
     assert "irp_verify_proof" not in section  # not built yet, so not listed
+    assert "irp export graph" in section  # where to see the decisions and their provenance
+    assert "Decision Proof" in section  # how to share one for others to check
+    assert "paid" in section.lower()  # the honest pointer to the shared, remote and sealed parts
     assert not re.search("[–—]", section)
