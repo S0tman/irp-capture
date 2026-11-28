@@ -105,3 +105,19 @@ def test_a_harmless_action_is_clear(tmp_path):
         _irp(["capture", "--stdin"], tmp_path, stdin=json.dumps(e))
     out = json.loads(_irp(["gate", "rename a local variable"], tmp_path).stdout)
     assert out["verdict"] == "clear"
+
+
+# MCP tools must be findable: the README (also the PyPI page) lists every tool with what it is for
+def test_the_readme_lists_every_mcp_tool_with_its_use_and_a_setup_snippet():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "### MCP tools" in readme
+    section = readme[readme.index("### MCP tools") + 5:]
+    m = re.search(r"\n#{2,3} ", section)
+    section = section[: m.start()] if m else section
+    for tool in ("irp_inherit", "irp_why", "irp_check", "irp_gate", "irp_capture"):
+        assert f"`{tool}`" in section, tool
+    assert '"command": "irp-mcp"' in section
+    assert "advisory" in section.lower()
+    assert "packs/" in section
+    assert "irp_verify_proof" not in section  # not built yet, so not listed
+    assert not re.search("[–—]", section)

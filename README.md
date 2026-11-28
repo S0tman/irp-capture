@@ -788,6 +788,28 @@ exit 10 → surface defer_question to human
 exit 20 → block, log, escalate
 ```
 
+### MCP tools
+
+`irp-mcp` is an MCP server (stdio) that gives an agent five tools over your ledger. Install it with `pip install 'irp-capture[mcp]'` and add it to your client:
+
+```json
+{
+  "mcpServers": {
+    "irp": { "command": "irp-mcp" }
+  }
+}
+```
+
+| Tool | Use it to | Writes? |
+|---|---|---|
+| `irp_inherit` | Read the active decisions at the start of work | No |
+| `irp_why` | Look up why a decision was made | No |
+| `irp_check` | Check a proposal for conflicts with active decisions | No |
+| `irp_gate` | Ask before acting: `clear`, `warn` or `block`, with the decision that matched | No |
+| `irp_capture` | Record a decision | Yes. It writes what it is given, so your client's tool-approval prompt is the confirmation |
+
+`irp_gate` returns the same answer as `irp gate`. It is advisory: it matches words, not meaning, so a warn or block means look, and a person stays in charge. Load a starter set of decisions from [`packs/`](packs/) to try it on real rules.
+
 ### irp mod: living decisions
 
 Decisions change. `irp mod` makes supersession and retirement first-class operations, no manual ledger editing.
