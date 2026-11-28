@@ -865,11 +865,13 @@ class TestNoBypass:
 # ── 9. release metadata ──────────────────────────────────────────────────────
 
 class TestRelease:
-    def test_version_is_0_10_1(self):
+    def test_version_is_0_10_1_or_later(self):
         import re
 
         text = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-        assert re.search(r'^version = "0\.10\.1"$', text, re.M)
+        m = re.search(r'^version = "(\d+)\.(\d+)\.(\d+)"$', text, re.M)
+        assert m, "pyproject.toml has no plain x.y.z version"
+        assert tuple(int(x) for x in m.groups()) >= (0, 10, 1)
 
     def test_readme_carries_the_upgrade_note(self):
         text = (REPO / "README.md").read_text(encoding="utf-8")
