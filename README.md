@@ -505,6 +505,7 @@ Nothing changes about how you work.
 | **PR bot** | Add to any GitHub repo, warns on PRs that conflict with active decisions. See setup below. |
 | **REST API** | Build custom integrations via HTTP. `pip install irp-capture[api]`, see `irp/api/README.md`. |
 | **MCP server** | Expose IRP as MCP tools for any MCP-compatible client. `pip install 'irp-capture[mcp]'` then run `irp-mcp`. Works with Claude Code, Cursor, Windsurf, and custom agent frameworks. See [CURSOR-GUIDE.md](CURSOR-GUIDE.md) for Cursor-specific setup. |
+| **Decision packs** | Free starter decisions for companies that work with AI agents: an app baseline for IT and security leaders, a buyer checklist and a supplier-expectations list. Adopt them as policy or load them into your ledger. See [`packs/`](packs/). |
 | **VS Code** | Extension, `IRP: Capture Decision` (⌘⇧I), status bar, `irp why` output panel. Install: drag `irp-capture-0.5.0.vsix` into Extensions. Run `irp init` in the project first, or set `irp.projectRoot`. |
 
 No tool talks to another. Everything talks to the ledger.
@@ -1016,7 +1017,6 @@ IRP focuses on the second.
 | Figma plugin | Live, v0 |
 | MCP server (`irp-mcp`) | Available |
 | Execution governance (`collab.py --mode critique`) | Available, v2 |
-| Agent middleware SDK (`irp.sdk`) | Available, v0 |
 | Git hook | Live, warn mode (enforce coming) |
 | PR bot | Live, warn-only |
 | pip package | Live, v0.8.0 (`pip install irp-capture`) |
